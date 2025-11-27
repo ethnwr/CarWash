@@ -1,0 +1,99 @@
+﻿<Window x:Class="CarWashApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Автомойка" Height="600" Width="900">
+    <Grid>
+        <TabControl>
+            <TabItem Header="Автомойки">
+                <StackPanel>
+                    <GroupBox Header="Добавить автомойку" Margin="5">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBox x:Name="txtCarWashName" Width="150" Margin="5" Text="Название"/>
+                            <TextBox x:Name="txtCarWashAddress" Width="200" Margin="5" Text="Адрес"/>
+                            <Button Content="Добавить" Click="AddCarWash_Click" Margin="5"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <DataGrid x:Name="dgCarWashes" AutoGenerateColumns="False" Margin="5" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                            <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="200"/>
+                            <DataGridTextColumn Header="Адрес" Binding="{Binding Address}" Width="300"/>
+                            <DataGridTemplateColumn Width="100">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="Удалить" Click="DeleteCarWash_Click" Margin="2" Tag="{Binding Id}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="Услуги">
+                <StackPanel>
+                    <GroupBox Header="Добавить услугу" Margin="5">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBox x:Name="txtServiceName" Width="150" Margin="5" Text="Название услуги"/>
+                            <TextBox x:Name="txtServicePrice" Width="100" Margin="5" Text="100"/>
+                            <Button Content="Добавить" Click="AddService_Click" Margin="5"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <DataGrid x:Name="dgServices" AutoGenerateColumns="False" Margin="5" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                            <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="200"/>
+                            <DataGridTextColumn Header="Цена" Binding="{Binding Price}" Width="100"/>
+                            <DataGridTemplateColumn Width="100">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="Удалить" Click="DeleteService_Click" Margin="2" Tag="{Binding Id}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </TabItem>
+
+            <TabItem Header="Записи">
+                <StackPanel>
+                    <GroupBox Header="Новая запись" Margin="5">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <ComboBox x:Name="cmbCarWash" DisplayMemberPath="Name" Width="150" Margin="5"/>
+                                <ComboBox x:Name="cmbService" DisplayMemberPath="Name" Width="150" Margin="5"/>
+                                <TextBox x:Name="txtClientName" Width="120" Margin="5" Text="Имя клиента"/>
+                                <TextBox x:Name="txtCarNumber" Width="100" Margin="5" Text="A123BC"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <DatePicker x:Name="dpDate" Width="120" Margin="5"/>
+                                <Button Content="Добавить запись" Click="AddBooking_Click" Margin="5"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <DataGrid x:Name="dgBookings" AutoGenerateColumns="False" Margin="5" CanUserAddRows="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                            <DataGridTextColumn Header="Автомойка" Binding="{Binding CarWash.Name}" Width="150"/>
+                            <DataGridTextColumn Header="Услуга" Binding="{Binding Service.Name}" Width="150"/>
+                            <DataGridTextColumn Header="Клиент" Binding="{Binding ClientName}" Width="120"/>
+                            <DataGridTextColumn Header="Авто" Binding="{Binding CarNumber}" Width="100"/>
+                            <DataGridTextColumn Header="Дата" Binding="{Binding BookingDate}" Width="120"/>
+                            <DataGridTemplateColumn Width="100">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Button Content="Удалить" Click="DeleteBooking_Click" Margin="2" Tag="{Binding Id}"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>
